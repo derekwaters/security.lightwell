@@ -14,4 +14,4 @@
 
     - name: Validate that the status endpoint succeeds
       ansible.builtin.assert:
-        that: nexus_api_result.success == true
+        that: nexus_api_result.success

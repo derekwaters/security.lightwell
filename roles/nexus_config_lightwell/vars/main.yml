@@ -1,8 +1,8 @@
 ---
-__ssrf_add_allowed_domains:
+__nexus_config_lightwell_ssrf_add_allowed_domains:
   - "packages.redhat.com"
 
-__demo_maven_repos:
+__nexus_config_lightwell_demo_maven_repos:
   - format: maven
     type: proxy
     details:
@@ -69,7 +69,7 @@ __demo_maven_repos:
           - lightwell-validated-java-demo
           - maven-central
 
-__prod_maven_repos:
+__nexus_config_lightwell_prod_maven_repos:
   - format: maven
     type: proxy
     details:
@@ -142,7 +142,7 @@ __prod_maven_repos:
           - lightwell-validated-java
           - maven-central
 
-__prod_npm_repos:
+__nexus_config_lightwell_prod_npm_repos:
   - format: npm
     type: proxy
     details:
@@ -207,7 +207,7 @@ __prod_npm_repos:
           - lightwell-validated-javascript
           - npmjs-default
 
-__prod_pypi_repos:
+__nexus_config_lightwell_prod_pypi_repos:
   - format: pypi
     type: proxy
     details:

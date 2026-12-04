@@ -38,4 +38,4 @@
 
 - name: Verify that the operation succeeded
   ansible.builtin.assert:
-    that: nexus_api_result.success == true
+    that: nexus_api_result.success

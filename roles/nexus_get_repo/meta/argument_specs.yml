@@ -28,7 +28,6 @@ argument_specs:
         choices:
           - "http"
           - "https"
-        required: true
       nexus_api_hostname:
         description: The hostname of the Sonatype Nexus API
         type: str
@@ -37,12 +36,10 @@ argument_specs:
         description: The port number used to access the Sonatype Nexus API
         type: str
         default: "8082"
-        required: true
-      nexus_api_admin_user:
+      nexus_api_admin_username:
         description: The admin username to access the Sonatype Nexus API
         type: str
         default: "admin"
-        required: true
       nexus_api_admin_password:
         description: The admin password to access the Sonatype Nexus API
         type: str
