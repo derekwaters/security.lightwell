@@ -32,6 +32,25 @@ The following variables are used to configure the connection to the Sonatype Nex
 | nexus_api_admin_username | No       | admin          | The username of a user with admin rights against the Nexus API.
 | nexus_api_admin_password | Yes       | None          | The password of a user with admin rights against the Nexus API.
 
+Repositories Configured
+----------------
+The following table shows the list of repositories that will be configured by this role.
+
+| Repository Name | Format | Type | Prod/Demo | Description |
+|-----------------|--------|------|-----------|-------------|
+| lightwell-validated-java-demo | Maven | Proxy | Demo | A Proxy for accessing the demo Lightwell Validated Java Maven repository |
+| lightwell-remediated-java-demo | Maven | Proxy | Demo | A Proxy for accessing the demo Lightwell Remediated Java Maven repository |
+| lightwell-enabled-maven-demo | Maven | Group | Demo | A Group aggregating the Lightwell Demo repositories and the Maven Central repository |
+| lightwell-validated-java | Maven | Proxy | Prod | A Proxy for accessing the Lightwell Validated Java Maven repository |
+| lightwell-remediated-java | Maven | Proxy | Prod | A Proxy for accessing the Lightwell Remediated Java Maven repository |
+| lightwell-enabled-maven | Maven | Group | Prod | A Group aggregating the Lightwell repositories and the Maven Central repository |
+| npmjs-default | NPM | Proxy | Prod | A Proxy for accessing the public npmjs.org Javascript repository |
+| lightwell-validated-javascript | NPM | Proxy | Prod | A Proxy for accessing the Lightwell Validated Javascript repository |
+| lightwell-enabled-npm | NPM | Group | Prod | A Group aggregating the Lightwell repositories and the npmjs.org repository |
+| pypi-default | PyPI | Proxy | Prod | A Proxy for accessing the public PyPI Python repository |
+| lightwell-validated-python | PyPI | Proxy | Prod | A Proxy for accessing the Lightwell Validated Python repository |
+| lightwell-remediated-python | PyPI | Proxy | Prod | A Proxy for accessing the Lightwell Remediated Python repository |
+| lightwell-enabled-pypi | PyPI | Group | Prod | A Group aggregating the Lightwell Python repositories and the public PyPI repository |
 
 Example Playbook
 ----------------
