@@ -1,38 +1,59 @@
-Role Name
+security.lightwell.nexus_api
 =========
 
-A brief description of the role goes here.
-
-Requirements
-------------
-
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+An Ansible role for making a call to the Sonatype Nexus API.
 
 Role Variables
 --------------
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+The following variables are required for this role.
 
-Dependencies
-------------
+| Variable Name                                | Required | Default Value | Description                                                                                  |
+|----------------------------------------------|:--------:|---------------|----------------------------------------------------------------------------------------------|
+| nexus_api_method                    | Yes      | None          | The HTTP method value to use for the API call.
+| nexus_api_path             | Yes       | None          | The server subpath to use for the API call. |
+| nexus_api_body | No       | None          | A dict containing the body information to be sent as part of the API call. This only applies to calls that are not using the `GET` HTTP method.
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+The following variables are used to configure the connection to the Sonatype Nexus API.
+
+| Variable Name                                | Required | Default Value | Description                                                                                  |
+|----------------------------------------------|:--------:|---------------|----------------------------------------------------------------------------------------------|
+| nexus_api_scheme                    | No      | `https`          | The HTTP scheme used to connect to the Nexus API. Valid values are `http` and `https`.
+| nexus_api_hostname             | Yes       | None          | The hostname of the Nexus API server.
+| nexus_api_port | No       | 8082          | The port number used to connect to the Nexus API.
+| nexus_api_admin_username | No       | admin          | The username of a user with admin rights against the Nexus API.
+| nexus_api_admin_password | Yes       | None          | The password of a user with admin rights against the Nexus API.
+
+The result of the api call is returned in the nexus_api_result var.
+
 
 Example Playbook
 ----------------
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+The following playbook shows how to create a Nexus repository.
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+```yaml
+---
+- name: Check the Nexus API Status
+  hosts: localhost
+  connection: local
+
+  tasks:
+    - name: Check the status endpoint
+      ansible.builtin.include_role:
+        name: security.lightwell.nexus_api
+        apply:
+          vars:
+            nexus_api_path: "service/rest/v1/status"
+            nexus_api_method: "GET"
+```
 
 License
 -------
 
-BSD
+GPL-2.0-or-later
 
 Author Information
 ------------------
 
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+Derek Waters (dwaters@redhat.com)

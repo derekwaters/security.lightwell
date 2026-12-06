@@ -1,38 +1,79 @@
-Role Name
+security.lightwell.nexus_set_repo
 =========
 
-A brief description of the role goes here.
-
-Requirements
-------------
-
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+An Ansible role for creating and updating repositories in Sonatype Nexus.
 
 Role Variables
 --------------
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+The following variables are required for this role.
 
-Dependencies
-------------
+| Variable Name                                | Required | Default Value | Description                                                                                  |
+|----------------------------------------------|:--------:|---------------|----------------------------------------------------------------------------------------------|
+| nexus_set_repo_format                    | Yes      | None          | The repository format to be created or updated. Refer to the [Sonatype Nexus API Docs](https://help.sonatype.com/en/api-reference.html) for a list of valid values
+| nexus_set_repo_type             | Yes       | None          | The repository type to be created or updated. Valid values are `group`, `hosted` or `proxy` |
+| nexus_set_repo_details | Yes       | None          | A dict containing the full definition for the repository. Refer to the [Sonatype Nexus API Docs](https://help.sonatype.com/en/api-reference.html) for the full structure for each repository format and type
 
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
+The following variables are used to configure the connection to the Sonatype Nexus API.
+
+| Variable Name                                | Required | Default Value | Description                                                                                  |
+|----------------------------------------------|:--------:|---------------|----------------------------------------------------------------------------------------------|
+| nexus_api_scheme                    | No      | `https`          | The HTTP scheme used to connect to the Nexus API. Valid values are `http` and `https`.
+| nexus_api_hostname             | Yes       | None          | The hostname of the Nexus API server.
+| nexus_api_port | No       | 8082          | The port number used to connect to the Nexus API.
+| nexus_api_admin_username | No       | admin          | The username of a user with admin rights against the Nexus API.
+| nexus_api_admin_password | Yes       | None          | The password of a user with admin rights against the Nexus API.
+
 
 Example Playbook
 ----------------
 
-Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
+The following playbook shows how to create a Nexus repository.
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+```yaml
+---
+- name: Create the test_repo Pypi Proxy repository
+  hosts: localhost
+  connection: local
+
+  tasks:
+    - name: Set Repo Details
+      ansible.builtin.include_role:
+        name: security.lightwell.nexus_set_repo
+        apply:
+          vars:
+            nexus_set_repo_format: pypi
+            nexus_set_repo_type: proxy
+            nexus_set_repo_details:
+              name: test_repo
+              format: pypi
+              type: proxy
+              online: true
+              storage:
+                blobStoreName: default
+                strictContentTypeValidation: true
+                writePolicy: "ALLOW"
+              proxy:
+                remoteUrl: "https://pypi.org/"
+                contentMaxAge: -1
+                metadataMaxAge: 1440
+                preserveEncodedCharacters: false
+              negativeCache:
+                enabled: true
+                timeToLive: 1440
+              httpClient:
+                authentication: null
+              pypi:
+                suffix: "/simple"
+                removeQuarantinedVersions: false
+```
 
 License
 -------
 
-BSD
+GPL-2.0-or-later
 
 Author Information
 ------------------
 
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+Derek Waters (dwaters@redhat.com)
