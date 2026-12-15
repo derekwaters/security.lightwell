@@ -2,3 +2,5 @@
 nexus_api_scheme: https
 nexus_api_port: 8082
 nexus_api_admin_username: admin
+# nexus_api_admin_password: <ansible-vaulted password for the Nexus admin user>
+nexus_no_log: true

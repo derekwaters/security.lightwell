@@ -7,4 +7,4 @@
         nexus_set_repo_format: "{{ item.format }}"
         nexus_set_repo_type: "{{ item.type }}"
         nexus_set_repo_details: "{{ item.details }}"
-  loop: "{{ __set_repos }}"
+  loop: "{{ __nexus_config_set_repos }}"
