@@ -12,6 +12,7 @@
       - 404
     force_basic_auth: true
   register: __nexus_api_result
+  no_log: "{{ nexus_no_log }}"
 
 - name: Set the output variable
   ansible.builtin.set_fact:
