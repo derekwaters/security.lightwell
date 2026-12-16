@@ -1,7 +1,6 @@
 ---
 - name: Test the nexus_api role
-  hosts: localhost
-  connection: local
+  hosts: nexus_servers
 
   tasks:
     - name: Check the status endpoint

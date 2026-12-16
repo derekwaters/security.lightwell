@@ -1,7 +1,6 @@
 ---
 - name: Test the nexus_get_repo role
-  hosts: localhost
-  connection: local
+  hosts: nexus_servers
   vars:
     __check_repo_name: test_repo
 

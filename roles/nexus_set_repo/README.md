@@ -16,13 +16,13 @@ The following variables are required for this role.
 
 The following variables are used to configure the connection to the Sonatype Nexus API.
 
-| Variable Name                                | Required | Default Value | Description                                                                                  |
-|----------------------------------------------|:--------:|---------------|----------------------------------------------------------------------------------------------|
-| nexus_api_scheme                             | No       | `https`       | The HTTP scheme used to connect to the Nexus API. Valid values are `http` and `https`.
-| nexus_api_hostname                           | Yes      | None          | The hostname of the Nexus API server.
-| nexus_api_port                               | No       | 8082          | The port number used to connect to the Nexus API.
-| nexus_api_admin_username                     | No       | admin         | The username of a user with admin rights against the Nexus API.
-| nexus_api_admin_password                     | Yes      | None          | The password of a user with admin rights against the Nexus API.
+| Variable Name                                | Required | Default Value        | Description                                                                                   |
+|----------------------------------------------|:--------:|----------------------|----------------------------------------------------------------------------------------------|
+| nexus_api_scheme                             | No       | `https`              | The HTTP scheme used to connect to the Nexus API. Valid values are `http` and `https`.
+| nexus_api_hostname                           | No       | `inventory_hostname` | The hostname of the Nexus API server.
+| nexus_api_port                               | No       | 8082                 | The port number used to connect to the Nexus API.
+| nexus_api_admin_username                     | No       | `ansible_user`       | The username of a user with admin rights against the Nexus API.
+| nexus_api_admin_password                     | No       | `ansible_password`   | The password of a user with admin rights against the Nexus API.
 
 
 Example Playbook
@@ -33,8 +33,7 @@ The following playbook shows how to create a Nexus repository.
 ```yaml
 ---
 - name: Create the test_repo Pypi Proxy repository
-  hosts: localhost
-  connection: local
+  hosts: nexus_servers
 
   tasks:
     - name: Set Repo Details

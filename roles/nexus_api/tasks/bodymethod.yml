@@ -14,10 +14,12 @@
       - 201
       - 204
   register: __nexus_api_result
-  no_log: "{{ nexus_no_log }}"
+  delegate_to: localhost
+  no_log: "{{ nexus_api_no_log }}"
 
 - name: Set the output variable
   ansible.builtin.set_fact:
     nexus_api_result:
-      success: "{{ (__nexus_api_result.status >= 200 and __nexus_api_result.status < 300) }} | bool"
+      success: "{{ (__nexus_api_result.status >= 200 and __nexus_api_result.status < 300) | bool }}"
       output: "{{ __nexus_api_result.json | default({}) }}"
+  delegate_to: localhost

@@ -1,7 +1,6 @@
 ---
 - name: Test Nexus Configuration
-  hosts: localhost
-  connection: local
+  hosts: nexus_servers
 
   tasks:
     - name: Configure Lightwell in Sonatype Nexus

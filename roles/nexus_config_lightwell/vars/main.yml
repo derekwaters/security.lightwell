@@ -92,8 +92,8 @@ __nexus_config_lightwell_prod_maven_repos:
       httpClient:
         authentication:
           type: username
-          username: "{{ security_lightwell_username }}"
-          password: "{{ security_lightwell_password }}"
+          username: "{{ nexus_config_lightwell_security_username }}"
+          password: "{{ nexus_config_lightwell_security_password }}"
       maven:
         contentDisposition: "ATTACHMENT"
         layoutPolicy: "STRICT"
@@ -120,8 +120,8 @@ __nexus_config_lightwell_prod_maven_repos:
       httpClient:
         authentication:
           type: username
-          username: "{{ security_lightwell_username }}"
-          password: "{{ security_lightwell_password }}"
+          username: "{{ nexus_config_lightwell_security_username }}"
+          password: "{{ nexus_config_lightwell_security_password }}"
       maven:
         contentDisposition: "ATTACHMENT"
         layoutPolicy: "STRICT"
@@ -165,8 +165,8 @@ __nexus_config_lightwell_prod_npm_repos:
       httpClient:
         authentication:
           type: username
-          username: "{{ security_lightwell_username }}"
-          password: "{{ security_lightwell_password }}"
+          username: "{{ nexus_config_lightwell_security_username }}"
+          password: "{{ nexus_config_lightwell_security_password }}"
       npm:
         removeQuarantinedVersions: false
   - format: npm
@@ -230,8 +230,8 @@ __nexus_config_lightwell_prod_pypi_repos:
       httpClient:
         authentication:
           type: username
-          username: "{{ security_lightwell_username }}"
-          password: "{{ security_lightwell_password }}"
+          username: "{{ nexus_config_lightwell_security_username }}"
+          password: "{{ nexus_config_lightwell_security_password }}"
       pypi:
         suffix: "/simple"
         removeQuarantinedVersions: false
@@ -257,8 +257,8 @@ __nexus_config_lightwell_prod_pypi_repos:
       httpClient:
         authentication:
           type: username
-          username: "{{ security_lightwell_username }}"
-          password: "{{ security_lightwell_password }}"
+          username: "{{ nexus_config_lightwell_security_username }}"
+          password: "{{ nexus_config_lightwell_security_password }}"
       pypi:
         suffix: "/simple"
         removeQuarantinedVersions: false

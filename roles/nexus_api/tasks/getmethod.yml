@@ -1,4 +1,3 @@
-
 ---
 - name: Call the API
   ansible.builtin.uri:
@@ -12,10 +11,12 @@
       - 404
     force_basic_auth: true
   register: __nexus_api_result
-  no_log: "{{ nexus_no_log }}"
+  delegate_to: localhost
+  no_log: "{{ nexus_api_no_log }}"
 
 - name: Set the output variable
   ansible.builtin.set_fact:
     nexus_api_result:
       success: "{{ (__nexus_api_result.status == 200) | bool }}"
-      output: "{{ __nexus_api_result.json }}"
+      output: "{{ __nexus_api_result.json | default(__nexus_api_result.content) }}"
+  delegate_to: localhost

@@ -14,18 +14,18 @@ The following variables are required for this role.
 | nexus_config_lightwell_include_prod_maven    | No       | False         | Indicates whether to create the live maven (Java) repositories in Nexus.
 | nexus_config_lightwell_include_prod_pypi     | No       | False         | Indicates whether to create the live pypi (Python) repositories in Nexus.
 | nexus_config_lightwell_include_prod_npm      | No       | False         | Indicates whether to create the live npm (Javascript) repositories in Nexus.
-| security_lightwell_username                  | No       | None          | The Lightwell service username (org-id|account). Defaults to env var LIGHTWELL_USER
-| security_lightwell_password                  | No       | None          | The Lightwell service token. Defaults to env var LIGHTWELL_TOKEN
+| nexus_config_lightwell_security_username                  | No       | None          | The Lightwell service username (org-id|account). Defaults to env var LIGHTWELL_USER
+| nexus_config_lightwell_security_password                  | No       | None          | The Lightwell service token. Defaults to env var LIGHTWELL_TOKEN
 
 The following variables are used to configure the connection to the Sonatype Nexus API.
 
-| Variable Name                                | Required | Default Value | Description                                                                                   |
-|----------------------------------------------|:--------:|---------------|----------------------------------------------------------------------------------------------|
-| nexus_api_scheme                             | No       | `https`       | The HTTP scheme used to connect to the Nexus API. Valid values are `http` and `https`.
-| nexus_api_hostname                           | Yes      | None          | The hostname of the Nexus API server.
-| nexus_api_port                               | No       | 8082          | The port number used to connect to the Nexus API.
-| nexus_api_admin_username                     | No       | admin         | The username of a user with admin rights against the Nexus API.
-| nexus_api_admin_password                     | Yes      | None          | The password of a user with admin rights against the Nexus API.
+| Variable Name                                | Required | Default Value        | Description                                                                                   |
+|----------------------------------------------|:--------:|----------------------|----------------------------------------------------------------------------------------------|
+| nexus_api_scheme                             | No       | `https`              | The HTTP scheme used to connect to the Nexus API. Valid values are `http` and `https`.
+| nexus_api_hostname                           | No       | `inventory_hostname` | The hostname of the Nexus API server.
+| nexus_api_port                               | No       | 8082                 | The port number used to connect to the Nexus API.
+| nexus_api_admin_username                     | No       | `ansible_user`       | The username of a user with admin rights against the Nexus API.
+| nexus_api_admin_password                     | No       | `ansible_password`   | The password of a user with admin rights against the Nexus API.
 
 Repositories Configured
 ----------------
@@ -55,8 +55,7 @@ The following playbook shows how to create a Nexus repository.
 ```yaml
 ---
 - name: Apply Nexus Configuration
-  hosts: localhost
-  connection: local
+  hosts: nexus_servers
 
   tasks:
     - name: Configure Lightwell in Sonatype Nexus

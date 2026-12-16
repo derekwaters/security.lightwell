@@ -1,7 +1,6 @@
 ---
 - name: Test the nexus_set_repo role
-  hosts: localhost
-  connection: local
+  hosts: nexus_servers
 
   tasks:
     - name: Set Repo Details

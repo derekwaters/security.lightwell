@@ -1,6 +1,7 @@
 ---
-nexus_api_scheme: https
-nexus_api_port: 8082
-nexus_api_admin_username: admin
-# nexus_api_admin_password: <ansible-vaulted password for the Nexus admin user>
-nexus_no_log: true
+nexus_api_scheme: "https"
+nexus_api_port: "{{ hostvars[inventory_hostname]['ansible_port'] | default(8082) }}"
+nexus_api_hostname: "{{ hostvars[inventory_hostname]['ansible_host'] | default(inventory_hostname) }}"
+nexus_api_admin_username: "{{ hostvars[inventory_hostname]['ansible_user'] | default('admin') }}"
+nexus_api_admin_password: "{{ hostvars[inventory_hostname]['ansible_password'] | default(omit) }}"
+nexus_api_no_log: true
