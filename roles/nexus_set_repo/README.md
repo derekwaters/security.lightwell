@@ -34,6 +34,7 @@ The following playbook shows how to create a Nexus repository.
 ---
 - name: Create the test_repo Pypi Proxy repository
   hosts: nexus_servers
+  gather_facts: false
 
   tasks:
     - name: Set Repo Details

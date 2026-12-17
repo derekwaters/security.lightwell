@@ -1,6 +1,7 @@
 ---
 - name: Test the nexus_get_repo role
   hosts: nexus_servers
+  gather_facts: false
   vars:
     __check_repo_name: test_repo
 

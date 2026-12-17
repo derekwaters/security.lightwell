@@ -56,6 +56,7 @@ The following playbook shows how to create a Nexus repository.
 ---
 - name: Apply Nexus Configuration
   hosts: nexus_servers
+  gather_facts: false
 
   tasks:
     - name: Configure Lightwell in Sonatype Nexus

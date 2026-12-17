@@ -1,6 +1,7 @@
 ---
 - name: Test the nexus_api role
   hosts: nexus_servers
+  gather_facts: false
 
   tasks:
     - name: Check the status endpoint

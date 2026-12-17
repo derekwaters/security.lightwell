@@ -1,6 +1,7 @@
 ---
 - name: Test the nexus_set_repo role
   hosts: nexus_servers
+  gather_facts: false
 
   tasks:
     - name: Set Repo Details

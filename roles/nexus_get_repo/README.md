@@ -36,6 +36,7 @@ The following playbook shows how to get Nexus repository information.
 ---
 - name: Get the details of the test_repo Maven Group repository.
   hosts: nexus_servers
+  gather_facts: false
   vars:
     __check_repo_name: test_repo
 

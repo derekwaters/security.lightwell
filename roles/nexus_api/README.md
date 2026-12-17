@@ -36,6 +36,7 @@ The following playbook shows how to create a Nexus repository.
 ---
 - name: Check the Nexus API Status
   hosts: nexus_servers
+  gather_facts: false
 
   tasks:
     - name: Check the status endpoint
